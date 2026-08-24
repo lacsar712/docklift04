@@ -26,6 +26,9 @@ func (b *TripBreaker) Fail() {
 }
 
 func (b *TripBreaker) Success() {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.failures = 0
 }
 
 func (b *TripBreaker) Open() bool {
